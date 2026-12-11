@@ -5,12 +5,13 @@ description = "Damai application workflows built on automation-kit"
 authors = [{ name = "mango" }]
 readme = "README.md"
 requires-python = ">=3.8,<4.0"
-# 兼容范围声明，不是「从包源可解析」的发布依赖：automation-kit 未上任何包源，
-# 本仓本地与 CI 的实际取用方式是 monorepo sibling 检出 + `pip install -e ../automation-kit`
-# （见 [tool.poetry.dependencies] 的 path 依赖与 ci.yml），这一行从不被包源解析，
-# 只记录适配的版本区间。若将来 kit 上架，本行即为可直接解析的依赖，无需改动。
+# 兼容范围声明：kit 已上架 PyPI，但发行名自 2026-12-12 起为 dengyie-automation-kit
+# （原名被 PyPI 名称混淆保护拒用，见 kit CHANGELOG 0.6.1）。本仓本地与 CI 的实际取用
+# 方式仍是 monorepo sibling 检出 + `pip install -e ../automation-kit`（见
+# [tool.poetry.dependencies] 的 path 依赖与 ci.yml），sibling 提供的发行名与本行一致，
+# 本地 `pip install -e .`（不带 --no-deps）也能直接解析命中 sibling。
 dependencies = [
-    "automation-kit>=0.5.0,<0.7.0",
+    "dengyie-automation-kit>=0.5.0,<0.7.0",
 ]
 
 [project.optional-dependencies]
@@ -22,7 +23,7 @@ live-patchright = [
 ]
 
 [tool.poetry.dependencies]
-automation-kit = { path = "../automation-kit", develop = true }
+dengyie-automation-kit = { path = "../automation-kit", develop = true }
 
 [tool.poetry.group.dev.dependencies]
 pytest = "^8.0.0"
