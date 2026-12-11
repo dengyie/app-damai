@@ -50,10 +50,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - uses: abatilo/actions-poetry@v3
-        with:
-          poetry-version: "2.4.1"
-      - run: poetry check --lock
+      # abatilo/actions-poetry@v3 fails on modern runners: pipx >=1.21 refuses
+      # to write the shared /opt/pipx venv ("Set PIPX_HOME to a private
+      # directory under $RUNNER_TEMP"). uv ships preinstalled on GitHub
+      # runners and is the same tool used to regenerate poetry.lock locally.
+      - run: uv tool run --from "poetry==2.4.1" poetry check --lock
       - run: python -m pip install -e ../automation-kit
       - run: python -m pip install -e . --no-deps
       - run: python -m pip install -e ../slidex
